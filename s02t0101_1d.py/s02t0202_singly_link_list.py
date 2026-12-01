@@ -1,85 +1,101 @@
-# Importando clase node 
+# Importando nodo
 from s02t0201_linked_list import Node
 
 # Creando la clase de una lista enlazada
-class SinglyLinkedList:
-    # Constructor de la clase de una lista enlazada
-    def __init__(self):
+
+class SinglyLinkList:
+    # constructor 
+    def __init__ (self):
         self.head = None
-        self.tail = None
+        self.tail= None
         self.size = 0
-
-    # Metodo de insercion de Nodo al final de la lista
+    # metodo de inserción de nodo en la lista 
     def append(self, data):
+        # Creo el nodo cada q se insertA un dato
         new_node = Node(data)
-        self.size += 1
 
-        # Si la lista esta vacia, head y tail apuntan al nuevo nodo
-        if not self.head:
-            self.head = new_node
+        # Si hay un tail, en nuevo nodo
+        #pasa a ser el nuevo teil
+        if self.tail:
+            self.tail.next = new_node
             self.tail = new_node
-            return
-
-        # Si ya hay elementos, conectamos el tail actual al nuevo nodo
-        self.tail.next = new_node
-        self.tail = new_node
-
-    # Insertando en posicion intermedia (basado en indice 0)
-    def append_at_location(self, data, index):
-        # Validar que el indice este dentro del rango permitido
-        if index < 1 or index > self.size:
-            raise IndexError("Índice fuera de rango")
-
-        new_nodo = Node(data)
-        #insertar al inicio
-        if index ==1:
-            new_node.next = self.head
-            self.head = 
-
-        # Si se inserta al final, reutilizamos append
-        if index == self.size:
-            self.append(data)
-            return
-
-        new_node = Node(data)
+        #
+        else:
+            self.tail = new_node
+            self.head = new_node
+        # se incrementa size en 1
         self.size += 1
 
-        # Si se inserta al inicio (indice 0)
-        if index == 0:
-            new_node.next = self.head
+    # insertando en posición intermedia 
+    def append_at_location(self,data, index):
+        if index < 1 or index > self.size + 1:
+            raise IndexError(f"Indice {index} fuera de rango")
+
+        #crear un nuevo nodo
+        new_node = Node(data)
+        # insertar al inicio de la lista
+        if index == 1:
+            new_node = self.head
             self.head = new_node
+            if self.tail == None:
+                self.tail = new_node
+            # aumenta en 1 el tamaño
+            self.size += 1
+        #creando variables de control 
+        # para las secciones intermedias
+        current = self.head
+        prev = None
+        position = 1
+
+        #traversal (recorrido)
+        while current is not None and position < index:
+            prev = current
+            current = current.next
+            position += 1
+        #llegando a la posición
+        # Estoy al final ?
+        if current is None:
+            prev.nex = new_node
+            self.tail = new_node
+            self.size +1
             return
 
-        # Recorrer hasta el nodo anterior a la posicion deseada
-        current_node = self.head
-        for _ in range(index - 1):
-            current_node = current_node.next
+        
+        # Si llegamos a una posición 
+        #intermedia
 
-        # Enlazar el nuevo nodo en medio
-        new_node.next = current_node.next
-        current_node.next = new_node
+        new_node.next = current
+        prev.node = new_node
+        self.size += 1
+    # funcion de impresión
+    def print_list(self):
+        current = self.head
+        while current:
+            print(current.data)
+            current = current.next
 
-
-# 1 Creo funcion principal 
+# 1 Creo funcion principal
 def main():
-    # Creando una instancia de una lista enlazada
-    my_list = SinglyLinkedList()
+    # creando una instancia de una lista enlazada
+    my_list = SinglyLinkList()
     
-    # Agregar elementos a la lista 
-    my_list.append(30)
-    my_list.append(59)
-    my_list.append(80)
-    my_list.append(100)
+    # agregar elemntos a la lista 
+    my_list.append("Strong bread flour")
+    my_list.append("Fresh baker's yeast")
+    my_list.append("sugar")
+    my_list.append("Eggs")
+    # recorrer la lista 
+    
+    #imprimiendo lista 
+    my_list.print_list()
 
-    # Ejemplo usando append_at_location (inserta el 70 en la posicion 2)
-    my_list.append_at_location(70, 2)
+    print("\n----Insertando dato intermedio---")
 
-    # Recorrer la lista (asegurate de que Node tenga definido iter())
-    if my_list.head:
-        for value in my_list.head.iter():
-            print(f"{value}, ", end="")
-        print()
+    my_list.append_at_location("salt", 2)
 
-# Ejecutar el programa
+    my_list.print_list()
+
+
+# Evaluo el valor de __name__
 if __name__ == "__main__":
     main()
